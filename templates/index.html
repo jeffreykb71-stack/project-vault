@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev-Pulse Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #f43f5e;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, var(--bg));
+            color: white;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header { text-align: left; margin-bottom: 40px; }
+        h1 { 
+            font-size: 3rem; 
+            margin: 0; 
+            background: linear-gradient(to right, #818cf8, #f43f5e); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        input, select, textarea {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), #4338ca);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s ease;
+        }
+
+        button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .idea-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .idea-card:hover { transform: translateY(-5px); border-top-color: var(--accent); }
+
+        .badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid var(--primary);
+        }
+
+        .date { font-size: 0.75rem; color: #64748b; margin-top: 20px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Project Vault</h1>
+            <p>Modern workflow: Vercel + Flask + MongoDB</p>
+        </header>
+
+        <div class="glass-card">
+            <form action="/add-idea" method="POST">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                    <input type="text" name="title" placeholder="Idea Name" required>
+                    <select name="category">
+                        <option value="Frontend">Frontend</option>
+                        <option value="Backend">Backend</option>
+                        <option value="Fullstack">Fullstack</option>
+                        <option value="UI/UX">UI/UX</option>
+                    </select>
+                </div>
+                <textarea name="description" placeholder="What's the vision?" required></textarea>
+                <button type="submit">Securely Save to Cloud</button>
+            </form>
+        </div>
+
+        <div class="grid">
+            {% for p in projects %}
+            <div class="idea-card">
+                <span class="badge">{{ p.category }}</span>
+                <h3>{{ p.title }}</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem;">{{ p.description }}</p>
+                <span class="date">Entry ID: {{ p.date }}</span>
+            </div>
+            {% else %}
+            <p style="grid-column: 1/-1; text-align: center; opacity: 0.5;">No ideas logged yet. Be the first!</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
